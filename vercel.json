@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "curl -fsSL https://raw.githubusercontent.com/jaseci-labs/jaseci/main/scripts/install.sh | bash -s -- --version 0.34.7",
+  "buildCommand": "\"$HOME/.local/bin/jac\" build main.jac --client web",
+  "outputDirectory": ".jac/client/dist"
+}
