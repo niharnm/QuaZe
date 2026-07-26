@@ -1,119 +1,129 @@
-# Product Requirements Document (PRD)
+# QuaZe Product Requirements
 
-## Project Title: **Swirl — AI Visual Scratch-Block Editor & macOS MCP Control Center**
-**Event:** JacHacks SF 2026 (Hosted by Jaseci Labs @ Founders, Inc., San Francisco)  
-**Track Alignment:** Agentic AI ($2,000) • Best JacHammer ($500) • Best Use of Jaclang ($400) • Fintech / Open  
-**Jac Content ratio:** > 45% of total codebase logic written in `.jac` files  
+## Product Thesis
 
----
+Preparing for tomorrow's meetings means jumping between Calendar, scattered
+notes, and a blank document. QuaZe turns one prompt into an inspectable Jac
+workflow that gathers only the needed context, drafts a cited brief, waits for
+human approval, and saves the approved result to a dedicated Obsidian vault.
 
-## 1. Executive Summary & Vision
+QuaZe is not a general desktop automation platform. It does not send email,
+modify calendars, browse arbitrary files, or execute arbitrary commands.
 
-**Swirl** is an AI-powered visual workflow studio designed specifically for non-technical users, founders, and creators. By combining natural language prompting with a visual, Scratch-style block builder and the **Model Context Protocol (MCP)**, Swirl enables anyone to automate local macOS apps (Finder, Mail, Notes, Calendar, System Controls, Browser, Terminal) and cloud APIs without writing a single line of code manually.
+## Golden Demo
 
-Under the hood, Swirl compiles every visual workflow block directly into **Jaclang** (`.jac`) code—the AI-native programming language developed by Jaseci Labs. Swirl leverages Jac’s native Graph-Walker architecture, `node` constructs, and `by llm()` capabilities to orchestrate resilient multi-agent execution paths, execute macOS automation scripts, and bridge to local MCP servers.
+The user enters:
 
----
+> Prepare me for tomorrow's meetings using my QuaZe Demo calendar and demo
+> Obsidian vault. Draft a cited brief, ask before saving it, then open it.
 
-## 2. Problem Statement
+QuaZe compiles or deterministically falls back to this editable seven-block
+graph:
 
-1. **High Barrier to Desktop & Agentic Automation:** Powerful desktop automation tools (e.g. AppleScript, Automator, Raycast Scripts, LangChain, MCP clients) require programming knowledge, API handling, terminal navigation, or complex JSON configurations.
-2. **Opaque AI Workflow Engines:** Existing visual automation tools (n8n, Zapier) rely on rigid proprietary schemas rather than open, inspectable code, making customization, offline execution, and agentic reasoning difficult.
-3. **Lack of Native AI Agent Abstractions:** Traditional visual block builders lack native graph traversal and multi-agent coordination primitives required for modern autonomous task execution.
+1. Run Now
+2. Read Calendar
+3. Search Vault
+4. Draft Brief
+5. Approval
+6. Save Brief
+7. Open Result
 
----
+The user can reorder the plan, validate it, start it, inspect connector
+evidence, approve the draft, and reveal `Tomorrow Brief.md`. The execution spine
+shows the persisted status of each Jac graph step.
 
-## 3. The Solution: Swirl
+## Required Behavior
 
-Swirl bridges the gap between natural language intent, visual Scratch-style block building, and native **Jaclang** agent execution:
+### Compile
 
-1. **Prompt-to-Workflow AI Compiler:** Users describe what they want in plain English (e.g., *"When I get a high priority email, summarize it using LLM, create a task in Apple Notes, and notify me on Slack"*). Jac-powered LLM walkers generate the visual node graph automatically.
-2. **Scratch-Style Visual Block Editor:** Drag-and-drop colorful blocks representing Jac Nodes (`TriggerNode`, `LLMTransformNode`, `MacAppNode`, `MCPToolNode`, `ConditionNode`, `OutputNode`).
-3. **Bi-Directional Jac Code Synchronization:** Real-time generation of human-readable, executable `.jac` source code. Non-technical users see blocks; developers can switch to the Jac code view to inspect, export, or tweak the generated Jac Walkers.
-4. **macOS App & MCP Bridge:** Native tool adapters for Apple Notes, Mail, Finder, System Settings, Slack, Web Scraping, and any stdio/HTTP Model Context Protocol (MCP) server.
-5. **Live Walker Visual Inspector:** As the Jac walker traverses the graph, nodes light up in real-time, showing execution flow, intermediate state, and outputs.
+- A typed hosted-model compiler may be enabled through environment
+  configuration.
+- Output is restricted to the seven supported block types.
+- Missing configuration, network failure, parsing failure, or invalid model
+  output activates the labeled deterministic golden compiler.
+- No credentials are stored in the repository.
 
----
+### Validate
 
-## 4. Key Features & Functionality
+Validation is deterministic and rejects:
 
-| Feature | Description | Jac Technical Underpinnings |
-| :--- | :--- | :--- |
-| **Prompt-to-Blocks AI** | Natural language text bar translates user prompts into visual Scratch workflow nodes. | `by llm()` Jac function and `PromptToWorkflowWalker` AST emitter. |
-| **Visual Block Editor** | Colorful, Scratch-inspired drag-and-drop node canvas with snapped connectors and parameter inputs. | Front-end React Flow canvas mapping 1:1 to Jac graph node topology. |
-| **Jac Native Code Emitter** | Real-time code panel showing generated `.jac` source code matching the visual layout. | Jac AST Serializer converting visual block graph into `.jac` code files. |
-| **macOS App Control** | Control local Mac applications (Notes, Finder, Safari, Calendar, Mail, Terminal). | `MacControlWalker` invoking AppleScript & macOS system APIs through Jac. |
-| **MCP Integration** | Connect to external or local Model Context Protocol tools via stdio/HTTP. | `MCPBridgeWalker` handling JSON-RPC tool discovery and execution. |
-| **Live Walker Inspector** | Visual animation of agent execution step-by-step with real-time logs and output cards. | Jac Walker event hooks sending WebSocket step updates to UI. |
+- unsupported block types
+- missing required inputs
+- cycles
+- unreachable steps
+- unavailable required connectors
+- any write step without Approval immediately before it
 
----
+### Execute
 
-## 5. System Architecture
+- A persisted `Run` and ordered `RunStep` graph is created before execution.
+- Each completed step is recorded before the walker advances.
+- A connector failure fails the run, exposes evidence, and creates no artifact.
+- Approval pauses before the write.
+- Approval or rejection targets the same persisted run.
+- Resume skips completed steps.
+- Retry or repeated approval creates exactly one artifact.
 
-```
-                                  +---------------------------------------+
-                                  |       Swirl Web Frontend (UI)         |
-                                  | React + Vite + Visual Block Canvas    |
-                                  +-------------------+-------------------+
-                                                      |
-                                        HTTP / WS API | Prompt / Exec
-                                                      v
-                                  +-------------------+-------------------+
-                                  |    FastAPI / Jac Execution Engine     |
-                                  +-------------------+-------------------+
-                                                      |
-                   +----------------------------------+----------------------------------+
-                   |                                                                     |
-                   v                                                                     v
-    +--------------+---------------+                                      +--------------+---------------+
-    |  Jaclang Multi-Agent Core    |                                      |      macOS & MCP Bridge      |
-    |  (40%+ codebase in .jac)     |                                      |                              |
-    |  - workflow_agent.jac        |                                      | - macOS AppleScript Executor |
-    |  - mcp_bridge.jac            |                                      | - Stdio / HTTP MCP Clients   |
-    |  - code_generator.jac        |                                      | - System Event Listener      |
-    +------------------------------+                                      +------------------------------+
-```
+### Retrieve
 
----
+- Calendar reads a bounded tomorrow window from a dedicated `QuaZe Demo`
+  calendar and never modifies Calendar.
+- Vault search is limited to a dedicated Markdown demo vault.
+- The filesystem MCP server is restricted to that vault.
+- Fixture mode is available and visibly labeled; it is not presented as live
+  Calendar or MCP evidence.
 
-## 6. Jaclang Integration Strategy (40%+ Code Base Requirement)
+### Draft and Save
 
-Jac is central to Swirl's backend architecture. Over 40% of the core logic resides in `.jac` files:
+- The fixture includes `Apex design review`, `Maya onboarding`, two matching
+  notes, and one irrelevant note.
+- The draft cites matched meeting and note records.
+- The irrelevant note is excluded.
+- Missing context is stated, not invented.
+- Save creates or updates one `Tomorrow Brief.md` artifact idempotently.
+- Open Result opens the saved file in Obsidian when available and reports a
+  clear unavailable state otherwise.
 
-1. `workflow_agent.jac`: Defines `WorkflowNode`, `WalkerContext`, `WorkflowExecutorWalker`, and `PromptToWorkflowWalker`.
-2. `mcp_bridge.jac`: Defines `MCPToolNode`, `MCPDiscoveryWalker`, and `MCPExecuteWalker`.
-3. `mac_control.jac`: Defines `MacAppNode` and `MacScriptWalker` for controlling local macOS apps.
-4. `code_generator.jac`: Emitter walker that converts graph AST nodes into formatted Jac source code.
+## Interface
 
----
+One Jac client screen contains:
 
-## 7. Hackathon Track & Award Strategy
+- prompt and compile state
+- seven-block library
+- editable vertical execution spine
+- selected-block inspector
+- validation results
+- run control and approval panel
+- live/polled trace
+- artifact path, hash, and reveal action
 
-- 🏆 **Best JacHammer ($500):** Deepest use of Jac primitives (`node`, `walker`, `with entry`, `by llm()`, `spawn`, graph traversal).
-- 🏆 **Best Use of Jaclang ($400):** Clean architectural integration of Jac with external protocols (MCP & AppleScript).
-- 🏆 **Agentic AI Track ($2,000 / $1,000):** Fully autonomous agent that takes intent, constructs its own node graph, executes multi-step macOS workflows, and self-corrects on errors.
+Move-up and move-down controls are required. Drag-and-drop is optional. Status
+colors are neutral for pending, blue for running, green for succeeded, amber
+for approval, and red for failed or invalid.
 
----
+## Acceptance
 
-## 8. Hackathon Target User Stories
+- [ ] Golden prompt produces only supported blocks.
+- [ ] Unsupported intent fails or uses a labeled deterministic fallback.
+- [ ] Moving Approval away from Save Brief fails validation.
+- [ ] Connector failure creates no output.
+- [ ] Approval pauses before Save Brief.
+- [ ] Approval resumes the same run without repeating completed steps.
+- [ ] Repeated resume/retry produces exactly one artifact.
+- [ ] Brief cites both matched records and excludes the irrelevant note.
+- [ ] Missing context is marked explicitly.
+- [ ] Dedicated live Calendar evidence is visible.
+- [ ] Dedicated-vault MCP evidence is visible.
+- [ ] UI trace matches persisted Jac state.
+- [ ] Fresh-clone commands require no personal data or repository secret.
 
-1. **User Story 1 (Non-Technical Founder):**  
-   *"As a non-technical founder, I want to type 'Organize my Desktop files into folders by file extension and write a report in Apple Notes', so that Swirl generates visual blocks, converts them to Jac, and executes the task on my Mac."*
+## Out of Scope
 
-2. **User Story 2 (AI Enthusiast):**  
-   *"As an AI hacker, I want to connect an external MCP server to Swirl and see it appear as a Scratch block that I can snap into a Jac agent workflow."*
-
-3. **User Story 3 (Jac Judge / Dev):**  
-   *"As a JacHacks judge, I want to toggle the 'Jac Code View' to inspect the clean Jac source code generated live by the visual editor."*
-
----
-
-## 9. Success Metrics & Key Deliverables
-
-- [x] Functional prompt-to-workflow AI block generation.
-- [x] Visual Scratch-style canvas with drag-and-drop & editing.
-- [x] Live Jac source code sync & compiler.
-- [x] Working execution engine running Jac walkers.
-- [x] macOS AppleScript integration (Apple Notes, Finder, System).
-- [x] MCP Protocol tool bridge demonstration.
-- [x] Demo video & Devpost submission ready before 5:50 PM checkpoint.
+- production OAuth or authentication
+- email sending
+- Calendar modification
+- personal vault access
+- arbitrary shell or AppleScript blocks
+- unrestricted computer control
+- billing, marketplace, or team accounts
+- desktop packaging before the golden web flow is stable
