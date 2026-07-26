@@ -13,103 +13,148 @@ def BrandMark -> JsxElement {
         </a>;
 }
 
-def WorkflowPreview -> JsxElement {
+def LiveWorkflowStage -> JsxElement {
     return
-        <div className="workflow-preview" id="demo">
-            <div className="workflow-preview__bar">
-                <div className="window-controls" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                </div>
-                <span>QuaZe / Current proof</span>
-                <span className="preview-state">
-                    <span className="preview-state__dot"></span>
-                    Runnable demo
-                </span>
-            </div>
-
-            <div className="workflow-preview__prompt">
-                <span>Prompt</span>
-                <p>
-                    “Prepare me for tomorrow's meetings from my dedicated demo
-                    calendar and vault. Ask before saving the brief.”
-                </p>
-                <strong>Compiled →</strong>
-            </div>
-
-            <div className="workflow-preview__summary">
+        <section className="live-stage" id="demo" aria-labelledby="demo-title">
+            <header className="live-stage__header">
                 <div>
-                    <p className="label label--signal">Current supported workflow</p>
-                    <h2>Tomorrow Brief</h2>
+                    <span className="status-light" aria-hidden="true"></span>
+                    <p id="demo-title">Tomorrow Brief / animated product model</p>
                 </div>
-                <p><strong>7</strong> ordered blocks</p>
+                <span className="stage-mode">
+                    <span>ANIMATED EXAMPLE</span>
+                    Product model
+                </span>
+            </header>
+
+            <div className="live-stage__body">
+                <div className="workflow-canvas">
+                    <div className="prompt-composer">
+                        <span className="prompt-composer__mark">QZ</span>
+                        <p>
+                            Prepare me for tomorrow's meetings. Use my dedicated
+                            demo sources and ask before saving.
+                            <span className="typing-caret" aria-hidden="true"></span>
+                        </p>
+                        <span className="compile-pill">
+                            Build workflow
+                            <span aria-hidden="true">↗</span>
+                        </span>
+                    </div>
+
+                    <div
+                        className="graph-board"
+                        aria-label="Animated seven-step meeting brief demo workflow"
+                    >
+                        <div className="graph-route" aria-hidden="true">
+                            <span></span>
+                        </div>
+
+                        <div className="graph-node graph-node--1">
+                            <span className="graph-node__icon">▶</span>
+                            <small>01 / Trigger</small>
+                            <strong>Run Now</strong>
+                            <em>Ready</em>
+                        </div>
+                        <div className="graph-node graph-node--2">
+                            <span className="graph-node__icon">C</span>
+                            <small>02 / Calendar</small>
+                            <strong>Read Calendar</strong>
+                            <em>Read only</em>
+                        </div>
+                        <div className="graph-node graph-node--3">
+                            <span className="graph-node__icon">V</span>
+                            <small>03 / Demo vault</small>
+                            <strong>Search Vault</strong>
+                            <em>Path scoped</em>
+                        </div>
+                        <div className="graph-node graph-node--4">
+                            <span className="graph-node__icon">✦</span>
+                            <small>04 / Agent</small>
+                            <strong>Draft Brief</strong>
+                            <em>Cited</em>
+                        </div>
+                        <div className="graph-node graph-node--5 graph-node--approval">
+                            <span className="graph-node__icon">!</span>
+                            <small>05 / Human gate</small>
+                            <strong>Approval</strong>
+                            <em>Required</em>
+                        </div>
+                        <div className="graph-node graph-node--6">
+                            <span className="graph-node__icon">S</span>
+                            <small>06 / Output</small>
+                            <strong>Save Brief</strong>
+                            <em>After approval</em>
+                        </div>
+                        <div className="graph-node graph-node--7">
+                            <span className="graph-node__icon">↗</span>
+                            <small>07 / Result</small>
+                            <strong>Open Result</strong>
+                            <em>Final step</em>
+                        </div>
+                    </div>
+
+                    <div className="canvas-key">
+                        <span><span className="key-dot key-dot--violet"></span>Workflow block</span>
+                        <span><span className="key-dot key-dot--coral"></span>Human decision</span>
+                        <span><span className="key-dot key-dot--mint"></span>Bounded action</span>
+                    </div>
+                </div>
+
+                <aside className="trace-panel" aria-label="Animated example of the intended run trace">
+                    <div className="trace-panel__header">
+                        <div>
+                            <span className="trace-icon" aria-hidden="true">⌁</span>
+                            <p>
+                                <small>INTENDED TRACE</small>
+                                <strong>Example sequence</strong>
+                            </p>
+                        </div>
+                        <span className="trace-live">Example</span>
+                    </div>
+
+                    <div className="trace-events">
+                        <div className="trace-event trace-event--1">
+                            <span>STEP 02</span>
+                            <p><strong>Calendar read</strong><small>Example / dedicated demo calendar</small></p>
+                            <em>Model</em>
+                        </div>
+                        <div className="trace-event trace-event--2">
+                            <span>STEP 03</span>
+                            <p><strong>Vault search</strong><small>Example / contained demo path</small></p>
+                            <em>Model</em>
+                        </div>
+                        <div className="trace-event trace-event--3">
+                            <span>STEP 04</span>
+                            <p><strong>Draft created</strong><small>Example / evidence attached</small></p>
+                            <em>Model</em>
+                        </div>
+                        <div className="trace-event trace-event--4 trace-event--waiting">
+                            <span>STEP 05</span>
+                            <p><strong>Save paused</strong><small>Waiting for you</small></p>
+                            <em>Model</em>
+                        </div>
+                    </div>
+
+                    <div className="approval-dock">
+                        <span className="approval-dock__pulse" aria-hidden="true">!</span>
+                        <p>
+                            <small>HUMAN CHECKPOINT</small>
+                            <strong>Save Tomorrow Brief.md?</strong>
+                        </p>
+                        <span className="approval-dock__action">Review</span>
+                    </div>
+                </aside>
             </div>
 
-            <div className="workflow-route" aria-label="Seven-step meeting brief demo workflow">
-                <div className="workflow-route__line" aria-hidden="true"></div>
-
-                <div className="route-step route-step--ready">
-                    <span className="route-step__number">01</span>
-                    <span>
-                        <small>Trigger</small>
-                        <strong>Run Now</strong>
-                    </span>
-                    <em>Ready</em>
-                </div>
-                <div className="route-step">
-                    <span className="route-step__number">02</span>
-                    <span>
-                        <small>Calendar</small>
-                        <strong>Read Calendar</strong>
-                    </span>
-                    <em>Read only</em>
-                </div>
-                <div className="route-step">
-                    <span className="route-step__number">03</span>
-                    <span>
-                        <small>Demo vault</small>
-                        <strong>Search Vault</strong>
-                    </span>
-                    <em>Path scoped</em>
-                </div>
-                <div className="route-step">
-                    <span className="route-step__number">04</span>
-                    <span>
-                        <small>Agent</small>
-                        <strong>Draft Brief</strong>
-                    </span>
-                    <em>Cited</em>
-                </div>
-                <div className="route-step route-step--approval">
-                    <span className="route-step__number">05</span>
-                    <span>
-                        <small>Human gate</small>
-                        <strong>Approval</strong>
-                    </span>
-                    <em>Required</em>
-                </div>
-                <div className="route-step">
-                    <span className="route-step__number">06</span>
-                    <span>
-                        <small>Output</small>
-                        <strong>Save Brief</strong>
-                    </span>
-                    <em>After approval</em>
-                </div>
-                <div className="route-step">
-                    <span className="route-step__number">07</span>
-                    <span>
-                        <small>Result</small>
-                        <strong>Open Result</strong>
-                    </span>
-                    <em>Final step</em>
-                </div>
-            </div>
-
-            <div className="workflow-preview__foot">
-                <span>Fixture and live modes are labeled separately</span>
-                <span>7 nodes · 6 edges</span>
-            </div>
-        </div>;
+            <footer className="live-stage__footer">
+                <p>
+                    <span className="footer-check">i</span>
+                    Animated product model — not a connected run
+                </p>
+                <p>Illustrated flow: 7 nodes · 6 edges · check the canonical product for availability</p>
+            </footer>
+        </section>;
 }
 
 def TermsPolicy -> JsxElement {
@@ -145,12 +190,13 @@ def TermsPolicy -> JsxElement {
                 <section>
                     <h4>Preview software</h4>
                     <p>
-                        QuaZe is an early public preview. Features may change,
-                        fail, or be withdrawn. The current build executes only
-                        the supported meeting-brief workflow shown on this page.
-                        Product direction, examples, and interface concepts are
-                        not promises that additional workflows or connectors are
-                        available.
+                        QuaZe is evolving and features may change, fail, or be
+                        withdrawn. The meeting-brief workflow and animated
+                        interface on this page explain the product model; they
+                        are not a live capability report. The canonical product
+                        and its release materials determine which workflows,
+                        connectors, validations, approvals, and run features are
+                        currently available.
                     </p>
                 </section>
                 <section>
@@ -256,10 +302,10 @@ def PrivacyPolicy -> JsxElement {
                     <h4>Scope</h4>
                     <p>
                         This Policy explains how the current QuaZe public
-                        preview handles information. It covers this website and
-                        the local-first workflow application. It does not replace
-                        the privacy policies of services you independently
-                        configure.
+                        marketing website handles information. Product-runtime
+                        data practices belong to the canonical product and its
+                        in-product disclosures. This Policy does not replace the
+                        privacy policies of services you independently configure.
                     </p>
                 </section>
                 <section>
@@ -276,53 +322,52 @@ def PrivacyPolicy -> JsxElement {
                 <section>
                     <h4>Local workflow data</h4>
                     <p>
-                        When you run QuaZe locally, prompts, workflow definitions,
-                        validation results, run and approval state, evidence, and
-                        artifact references may be stored in local Jac data and
-                        the local paths you configure. This data stays on the
-                        device unless you enable a service that transmits it.
+                        This marketing page does not collect or store workflow
+                        prompts, definitions, run state, approvals, evidence, or
+                        artifacts. If you use the canonical product, review its
+                        current disclosures and the settings of every service
+                        you configure before providing data.
                     </p>
                 </section>
                 <section>
                     <h4>Optional providers and connectors</h4>
                     <p>
-                        Hosted prompt compilation is used only when a deployer
-                        configures it. In that mode, prompt or workflow context
-                        may be sent to the configured model provider. Connector
-                        data is processed only for sources you configure. The
-                        current demo is bounded to a dedicated read-only calendar
-                        and a path-contained demo vault; fixture, fallback,
-                        unavailable, and live modes remain visibly distinct.
+                        This marketing page does not call a model provider,
+                        Calendar, vault, or workflow connector. Product
+                        connectors may process data when you intentionally
+                        configure and use them. Review the canonical product's
+                        mode labels and the selected provider's policy before
+                        enabling a connector.
                     </p>
                 </section>
                 <section>
                     <h4>How information is used</h4>
                     <p>
-                        Information is used to provide the workflow you request,
-                        validate and execute approved steps, preserve a visible
-                        trace, secure the service, diagnose failures, and comply
-                        with law. QuaZe does not sell personal information or
-                        share it for cross-context behavioral advertising.
+                        Information handled by this page is used to deliver and
+                        secure the website, diagnose failures, and comply with
+                        law. QuaZe does not sell personal information or share it
+                        for cross-context behavioral advertising. Product-runtime
+                        uses must be documented by the canonical product.
                     </p>
                 </section>
                 <section>
                     <h4>Retention and deletion</h4>
                     <p>
-                        Local data remains until you remove the relevant QuaZe
-                        data or artifacts. Hosting logs and optional providers
-                        follow their own retention settings. Deleting a local
-                        artifact does not automatically delete a copy already
-                        sent to a provider you configured.
+                        This page does not create local workflow data or
+                        artifacts. Hosting logs and independently configured
+                        providers follow their own retention settings. Deleting
+                        local product data does not automatically delete a copy
+                        already sent to a provider you configured.
                     </p>
                 </section>
                 <section>
                     <h4>Security</h4>
                     <p>
-                        QuaZe uses scoped connectors, explicit validation, and
-                        approval gates to reduce risk, but no system is perfectly
-                        secure. Do not enter secrets, API keys, credentials, or
-                        sensitive personal information into prompts. Configure
-                        credentials through the environment, never workflow text.
+                        No system is perfectly secure. This marketing page has
+                        no credential or workflow-input form. In the canonical
+                        product, do not enter secrets, API keys, credentials, or
+                        sensitive personal information into workflow text.
+                        Follow its current credential and connector guidance.
                     </p>
                 </section>
                 <section>
@@ -403,15 +448,16 @@ def AiPolicy -> JsxElement {
             <div className="policy__body">
                 <p>
                     Generated workflows and drafts can be incomplete or wrong.
-                    Treat validation, source evidence, and approval as required
-                    review points—not guarantees.
+                    Treat validation, source evidence, and approval as review
+                    points—not guarantees—and verify current behavior in the
+                    canonical product.
                 </p>
                 <ul>
-                    <li>Hosted compilation must be configured and is labeled when active.</li>
-                    <li>The deterministic demo compiler works without model credentials and is labeled as a fallback.</li>
-                    <li>The current execution allowlist contains exactly the seven demo blocks shown above.</li>
-                    <li>Calendar is read-only; vault access is path-contained; writes require approval.</li>
-                    <li>Workflow input cannot authorize arbitrary shell execution.</li>
+                    <li>The animated stage is a product illustration, not a connected run.</li>
+                    <li>Meeting preparation is the first controlled template shown here, not QuaZe's product category.</li>
+                    <li>This marketing route does not establish model, connector, validation, execution, or persistence availability.</li>
+                    <li>The canonical product must distinguish fixture, fallback, unavailable, and live behavior in-product.</li>
+                    <li>Do not use generated output for unsupervised high-impact decisions.</li>
                 </ul>
                 <p>
                     Report a suspected vulnerability privately through a contact
@@ -458,243 +504,349 @@ def:pub app -> JsxElement {
             <header className="site-header">
                 <BrandMark />
                 <nav aria-label="Primary navigation">
-                    <a href="#product">Product</a>
-                    <a href="#current">Current build</a>
+                    <a href="#product">How it works</a>
+                    <a href="#current">What runs</a>
                     <a href="#trust">Trust</a>
                     <a href="#legal">Legal</a>
-                    <a className="nav-cta" href="#demo">Inspect the demo</a>
+                    <a className="nav-cta" href="#demo">Explore the model</a>
                 </nav>
             </header>
 
             <main id="main">
                 <section className="hero">
+                    <div className="hero-glow hero-glow--one" aria-hidden="true"></div>
+                    <div className="hero-glow hero-glow--two" aria-hidden="true"></div>
                     <div className="hero__copy">
                         <p className="eyebrow">
-                            <span></span>
-                            Prompt-first agentic workflows
+                            <span aria-hidden="true">✦</span>
+                            Prompt-first workflow builder
                         </p>
                         <h1>
-                            Say what should happen.
-                            <span>See what will happen.</span>
+                            Build the agent.
+                            <span>Keep the controls.</span>
                         </h1>
                         <p className="hero__lede">
-                            QuaZe turns a plain-language outcome into an editable
-                            workflow you can inspect, validate, approve, run, and
-                            audit—without writing code.
+                            QuaZe is a prompt-first agentic workflow builder for
+                            non-technical users. Explore how it makes the plan,
+                            human decisions, and resulting trace visible without
+                            mistaking this animation for a connected run.
                         </p>
                         <div className="hero__actions">
                             <a className="button button--primary" href="#demo">
-                                Inspect the current demo <span aria-hidden="true">↘</span>
+                                Explore the animated model
+                                <span aria-hidden="true">↓</span>
                             </a>
                             <a className="button button--quiet" href="#current">
-                                See what's supported
+                                Inspect the first template
                             </a>
                         </div>
                         <div className="availability-note">
-                            <span>Public preview</span>
+                            <span><span className="availability-dot" aria-hidden="true"></span>Public preview</span>
                             <p>
-                                Today, one bounded meeting-brief template runs
-                                end to end. Additional workflow types are product
-                                direction, not current capability.
+                                Meeting prep is the first controlled template
+                                shown here, not QuaZe's product category.
+                                Capability status belongs to the canonical app,
+                                not this marketing animation.
                             </p>
                         </div>
                     </div>
 
-                    <div className="hero__visual">
-                        <span className="orbit-tag orbit-tag--graph">
-                            <span className="orbit-tag__icon">01</span>
-                            Editable graph
-                        </span>
-                        <span className="orbit-tag orbit-tag--trace">
-                            <span className="orbit-tag__icon">07</span>
-                            Visible trace
-                        </span>
-                        <WorkflowPreview />
+                    <div className="hero__stage">
+                        <div className="floating-note floating-note--plan" aria-hidden="true">
+                            <span>01</span>
+                            <p><small>MODEL</small>Intended editable plan</p>
+                        </div>
+                        <div className="floating-note floating-note--proof" aria-hidden="true">
+                            <span>07</span>
+                            <p><small>MODEL</small>Intended visible trace</p>
+                        </div>
+                        <LiveWorkflowStage />
                     </div>
                 </section>
 
-                <section className="proof-strip" aria-label="QuaZe product model">
-                    <p>One request becomes</p>
-                    <div><strong>01</strong><span>An editable workflow graph</span></div>
-                    <div><strong>02</strong><span>A validated, approved run</span></div>
-                    <div><strong>03</strong><span>Evidence, trace, and artifact</span></div>
+                <section className="motion-rail" aria-label="QuaZe workflow stages">
+                    <div className="motion-rail__track">
+                        <span>Prompt</span><span className="rail-star" aria-hidden="true">✦</span>
+                        <span>Graph</span><span className="rail-star" aria-hidden="true">✦</span>
+                        <span>Validate</span><span className="rail-star" aria-hidden="true">✦</span>
+                        <span>Approve</span><span className="rail-star" aria-hidden="true">✦</span>
+                        <span>Run</span><span className="rail-star" aria-hidden="true">✦</span>
+                        <span>Trace</span><span className="rail-star" aria-hidden="true">✦</span>
+                        <span>Prompt</span><span className="rail-star" aria-hidden="true">✦</span>
+                        <span>Graph</span><span className="rail-star" aria-hidden="true">✦</span>
+                        <span>Validate</span><span className="rail-star" aria-hidden="true">✦</span>
+                        <span>Approve</span><span className="rail-star" aria-hidden="true">✦</span>
+                        <span>Run</span><span className="rail-star" aria-hidden="true">✦</span>
+                        <span>Trace</span><span className="rail-star" aria-hidden="true">✦</span>
+                    </div>
                 </section>
 
-                <section className="process-section" id="product">
+                <section className="process-section section-reveal" id="product">
                     <div className="section-intro">
-                        <p className="label">Product</p>
-                        <h2>The agent is not a black box.</h2>
+                        <p className="label">Animated product model</p>
+                        <h2>From sentence to accountable workflow.</h2>
                         <p>
-                            QuaZe keeps the plan, permissions, run state, and
-                            evidence visible. You control the workflow before it
-                            controls anything else.
+                            Most agent builders show the input and the answer.
+                            QuaZe is designed to make the plan between them
+                            legible, editable, and stoppable.
                         </p>
                     </div>
 
-                    <div className="process-list">
-                        <article className="process-row">
-                            <span className="process-row__index">A</span>
-                            <div className="process-row__copy">
+                    <div className="process-grid">
+                        <article className="process-card process-card--prompt">
+                            <div className="process-card__top">
+                                <span>01</span>
                                 <p className="label">Describe</p>
-                                <h3>Start with the outcome, not a canvas.</h3>
-                                <p>
-                                    Write the job in plain language. QuaZe
-                                    compiles it into named, connected blocks with
-                                    inputs, outputs, and permissions you can read.
-                                </p>
                             </div>
-                            <div className="compile-graphic" aria-hidden="true">
-                                <div className="prompt-fragment">
-                                    <span>YOUR INTENT</span>
-                                    <p>“Gather context, draft the result, and ask before saving.”</p>
-                                </div>
-                                <strong>→</strong>
-                                <div className="mini-blocks">
-                                    <span>Retrieve</span>
-                                    <span>Draft</span>
-                                    <span>Approval</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article className="process-row">
-                            <span className="process-row__index">B</span>
-                            <div className="process-row__copy">
-                                <p className="label">Inspect</p>
-                                <h3>Change the plan before it becomes a run.</h3>
-                                <p>
-                                    Reorder supported blocks and validate the
-                                    graph. Unsupported steps, cycles, missing
-                                    inputs, unavailable connectors, and unapproved
-                                    writes stop before execution.
-                                </p>
-                            </div>
-                            <div className="validation-card" aria-hidden="true">
-                                <span>VALIDATION / QZ</span>
-                                <strong>6 checks passed</strong>
-                                <small>Write gate directly precedes Save Brief</small>
-                            </div>
-                        </article>
-
-                        <article className="process-row">
-                            <span className="process-row__index">C</span>
-                            <div className="process-row__copy">
-                                <p className="label">Approve &amp; trace</p>
-                                <h3>Pause the action. Preserve the history.</h3>
-                                <p>
-                                    Sensitive writes stop for approval. The same
-                                    persisted run resumes without repeating
-                                    completed steps, and its evidence stays linked
-                                    to the resulting artifact.
-                                </p>
-                            </div>
-                            <div className="approval-card" aria-hidden="true">
+                            <h3>Start with the outcome, not a blank canvas.</h3>
+                            <p>
+                                The product model turns plain language into named
+                                blocks with visible inputs, outputs, order, and
+                                permissions.
+                            </p>
+                            <div className="prompt-visual" aria-hidden="true">
                                 <div>
-                                    <span>!</span>
-                                    <p>
-                                        <small>Approval required</small>
-                                        <strong>Allow this workflow to save one file?</strong>
-                                    </p>
+                                    <span className="prompt-avatar">QZ</span>
+                                    <p>Gather context, draft the result, ask before saving.</p>
                                 </div>
-                                <span className="approval-card__button">Review action</span>
+                                <div className="prompt-visual__result">
+                                    <span>Retrieve</span>
+                                    <span className="prompt-arrow" aria-hidden="true">→</span>
+                                    <span>Draft</span>
+                                    <span className="prompt-arrow" aria-hidden="true">→</span>
+                                    <span>Approve</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article className="process-card process-card--validate">
+                            <div className="process-card__top">
+                                <span>02</span>
+                                <p className="label">Validate</p>
+                            </div>
+                            <h3>Catch the unsafe plan before it can run.</h3>
+                            <p>
+                                The illustration shows validation surfacing
+                                cycles, missing inputs, unavailable connectors,
+                                unsupported blocks, and unapproved writes before
+                                a run.
+                            </p>
+                            <div className="checks-visual" aria-hidden="true">
+                                <div><span>1</span><p>Inputs resolved</p><em>Rule</em></div>
+                                <div><span>2</span><p>Connectors bounded</p><em>Rule</em></div>
+                                <div><span>3</span><p>Approval before write</p><em>Rule</em></div>
+                            </div>
+                        </article>
+
+                        <article className="process-card process-card--control">
+                            <div className="process-card__top">
+                                <span>03</span>
+                                <p className="label">Approve &amp; trace</p>
+                            </div>
+                            <h3>Pause the action. Preserve the evidence.</h3>
+                            <p>
+                                The model places a human decision before a
+                                sensitive write and keeps evidence visually
+                                attached to the result.
+                            </p>
+                            <div className="gate-visual" aria-hidden="true">
+                                <div className="gate-visual__line">
+                                    <span className="gate-node">Draft</span>
+                                    <span className="gate-line"></span>
+                                    <span className="gate-node gate-node--pause">!</span>
+                                    <span className="gate-line"></span>
+                                    <span className="gate-node gate-node--save">Save</span>
+                                </div>
+                                <p><span>Paused</span>Waiting for your approval</p>
                             </div>
                         </article>
                     </div>
                 </section>
 
-                <section className="current-section" id="current">
-                    <div className="current-section__heading">
-                        <p className="label">Current build · 0.1 preview</p>
-                        <h2>One workflow proves the whole control loop.</h2>
+                <section className="control-section section-reveal">
+                    <div className="control-section__copy">
+                        <p className="label label--light">The control loop</p>
+                        <h2>The useful part is what happens between prompt and output.</h2>
                         <p>
-                            Meeting preparation is the first supported template,
-                            not QuaZe's product category. It proves prompt,
-                            graph, validation, bounded retrieval, approval,
-                            artifact, and trace in one small workflow.
+                            The product experience is organized around a graph,
+                            run state, human approval, evidence, and an artifact.
+                            This route visualizes those concepts; it does not
+                            report their release status.
+                        </p>
+                        <a href="#current">Inspect the illustrated template <span>→</span></a>
+                    </div>
+
+                    <div className="control-stack">
+                        <article className="control-card control-card--graph">
+                            <div className="control-card__number">01</div>
+                            <div>
+                                <p className="label">Graph</p>
+                                <h3>Every action has a place.</h3>
+                                <p>
+                                    Blocks and edges reveal order, permissions,
+                                    and the exact path to an artifact.
+                                </p>
+                            </div>
+                            <div className="node-cluster" aria-hidden="true">
+                                <span className="node-shape"></span>
+                                <span className="node-link"></span>
+                                <span className="node-shape"></span>
+                                <span className="node-link"></span>
+                                <span className="node-shape"></span>
+                            </div>
+                        </article>
+
+                        <article className="control-card control-card--run">
+                            <div className="control-card__number">02</div>
+                            <div>
+                                <p className="label">Persisted run</p>
+                                <h3>Pause without losing progress.</h3>
+                                <p>
+                                    The illustration explains how completed
+                                    steps remain visible around an approval pause.
+                                </p>
+                            </div>
+                            <div className="progress-visual" aria-hidden="true">
+                                <span></span><span></span><span></span><span></span>
+                                <span className="progress-visual__pause">II</span>
+                                <span></span><span></span>
+                            </div>
+                        </article>
+
+                        <article className="control-card control-card--trace">
+                            <div className="control-card__number">03</div>
+                            <div>
+                                <p className="label">Evidence</p>
+                                <h3>The model connects the proof.</h3>
+                                <p>
+                                    Trace events, evidence, and the resulting
+                                    artifact stay visually related.
+                                </p>
+                            </div>
+                            <div className="artifact-visual" aria-hidden="true">
+                                <span>Tomorrow Brief.md</span>
+                                <div>
+                                    <span className="artifact-line"></span>
+                                    <span className="artifact-line"></span>
+                                    <span className="artifact-line"></span>
+                                </div>
+                                <em>Evidence links in product model</em>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section className="current-section section-reveal" id="current">
+                    <div className="current-section__heading">
+                        <p className="label">First controlled template</p>
+                        <h2>Meeting prep is the example. QuaZe is the category.</h2>
+                        <p>
+                            This route uses the seven-step Tomorrow Brief flow to
+                            explain QuaZe's visible-control model. It intentionally
+                            does not publish a capability ledger; the canonical
+                            product and release materials own availability.
                         </p>
                     </div>
 
-                    <div className="support-grid">
-                        <article className="support-card support-card--yes">
-                            <p className="label">Runs today</p>
-                            <h3>Tomorrow Brief</h3>
-                            <ol>
-                                <li><span>01</span>Run Now</li>
-                                <li><span>02</span>Read Calendar</li>
-                                <li><span>03</span>Search Vault</li>
-                                <li><span>04</span>Draft Brief</li>
-                                <li><span>05</span>Approval</li>
-                                <li><span>06</span>Save Brief</li>
-                                <li><span>07</span>Open Result</li>
+                    <div className="current-proof">
+                        <article className="current-workflow">
+                            <div className="current-workflow__head">
+                                <div>
+                                    <span className="status-light"></span>
+                                    <p><small>WORKFLOW ILLUSTRATION</small><strong>Tomorrow Brief</strong></p>
+                                </div>
+                                <span>7 blocks / 6 edges</span>
+                            </div>
+
+                            <ol className="current-route">
+                                <li><span>01</span><p><small>Trigger</small>Run Now</p></li>
+                                <li><span>02</span><p><small>Read only</small>Read Calendar</p></li>
+                                <li><span>03</span><p><small>Path scoped</small>Search Vault</p></li>
+                                <li><span>04</span><p><small>Agent</small>Draft Brief</p></li>
+                                <li className="current-route__approval"><span>05</span><p><small>Human gate</small>Approval</p></li>
+                                <li><span>06</span><p><small>Bounded write</small>Save Brief</p></li>
+                                <li><span>07</span><p><small>Result</small>Open Result</p></li>
                             </ol>
+
                         </article>
-                        <article className="support-card support-card--not-yet">
-                            <p className="label">Not available yet</p>
-                            <h3>No pretend integrations.</h3>
+
+                        <article className="honesty-card">
+                            <p className="label">Marketing boundary</p>
+                            <h3>The page is not the runtime.</h3>
                             <ul>
-                                <li>Arbitrary workflow generation or execution</li>
-                                <li>Unreviewed block or connector types</li>
-                                <li>Email, payments, purchasing, or Calendar writes</li>
-                                <li>Arbitrary shell commands from workflow input</li>
-                                <li>Personal calendars or vaults by default</li>
-                                <li>Unlabeled fixture or fallback results</li>
+                                <li>The animated stage is explanatory, not connected</li>
+                                <li>Product availability comes from the canonical app</li>
+                                <li>Connector and execution modes must be labeled in-product</li>
+                                <li>Meeting prep remains a template, not the category</li>
+                                <li>Marketing states cannot substitute for execution evidence</li>
                             </ul>
                             <p>
-                                New capabilities ship only with an implemented
-                                block, connector, validation rules, and tests.
+                                Release claims should change only after they are
+                                reconciled with the canonical product.
                             </p>
                         </article>
                     </div>
                 </section>
 
-                <section className="safety-section" id="trust">
+                <section className="safety-section section-reveal" id="trust">
                     <div className="safety-heading">
-                        <p className="label label--signal">Trust is visible state</p>
-                        <h2>
-                            Know the plan.
-                            <span>Know the boundary.</span>
-                        </h2>
+                        <p className="label">Trust is visible state</p>
+                        <h2>Know the plan. Know the boundary.</h2>
+                        <p>
+                            This marketing system visualizes where safety
+                            decisions belong. The canonical product must provide
+                            the actual enforcement and evidence.
+                        </p>
                     </div>
 
                     <div className="safety-grid">
                         <article>
-                            <span aria-hidden="true">||</span>
-                            <h3>Human gate</h3>
+                            <span className="safety-icon safety-icon--gate" aria-hidden="true">II</span>
+                            <p className="label">Illustrated human gate</p>
+                            <h3>Show the decision point.</h3>
                             <p>
-                                A write must be directly preceded by Approval.
-                                The run pauses before the action, not after it.
+                                The Tomorrow Brief illustration places Approval
+                                immediately before Save Brief so the intended
+                                boundary is visible.
                             </p>
                         </article>
                         <article>
-                            <span aria-hidden="true">⌁</span>
-                            <h3>Bounded connectors</h3>
+                            <span className="safety-icon safety-icon--scope" aria-hidden="true">⌁</span>
+                            <p className="label">Connector boundary</p>
+                            <h3>Show the intended scope.</h3>
                             <p>
-                                Calendar is read-only and vault access stays
-                                inside its configured path in the current demo.
+                                The template labels Calendar as read-only and the
+                                demo vault as path-scoped. Verify actual access in
+                                the canonical product.
                             </p>
                         </article>
                         <article>
-                            <span aria-hidden="true">◎</span>
-                            <h3>Honest modes</h3>
+                            <span className="safety-icon safety-icon--mode" aria-hidden="true">◎</span>
+                            <p className="label">Honest modes</p>
+                            <h3>Fallback is not “live.”</h3>
                             <p>
-                                Fixture, deterministic fallback, unavailable,
-                                and live connector behavior are labeled separately.
+                                Fixture, unavailable, fallback, and live
+                                connector output must remain visibly distinct in
+                                the canonical product.
                             </p>
                         </article>
                     </div>
 
                     <div className="trust-note">
+                        <span aria-hidden="true">✦</span>
                         <p>
-                            <strong>Local-first is the default direction.</strong>
-                            Hosted compilation is optional and must be configured;
-                            QuaZe does not call hosted inference “local.”
+                            <strong>This route makes no local-versus-hosted inference claim.</strong>
+                            The canonical product should surface the actual mode
+                            wherever compilation or execution occurs.
                         </p>
                         <a href="#privacy">Read the data boundary →</a>
                     </div>
                 </section>
 
-                <section className="closing-section">
-                    <p className="label">The product thesis</p>
+                <section className="closing-section section-reveal">
+                    <div className="closing-orbit closing-orbit--one" aria-hidden="true"></div>
+                    <div className="closing-orbit closing-orbit--two" aria-hidden="true"></div>
+                    <p className="label label--light">The product thesis</p>
                     <h2>
                         Powerful agents need
                         <span>legible control.</span>
@@ -704,19 +856,24 @@ def:pub app -> JsxElement {
                         into a workflow—and still understand every step.
                     </p>
                     <div className="closing-actions">
-                        <a className="button button--primary" href="#demo">
-                            Inspect the current proof <span aria-hidden="true">↑</span>
+                        <a className="button button--light" href="#demo">
+                            Explore the product model <span aria-hidden="true">↑</span>
                         </a>
                         <a
-                            className="button button--quiet"
+                            className="button button--outline"
                             href="https://github.com/niharnm/QuaZe"
                         >
                             View the source
                         </a>
                     </div>
-                    <div className="closing-route" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span>
-                        <span></span><span></span><span></span>
+                    <div className="closing-status" aria-hidden="true">
+                        <span><span className="status-dot"></span>Prompt</span>
+                        <span className="closing-arrow">→</span>
+                        <span><span className="status-dot"></span>Graph</span>
+                        <span className="closing-arrow">→</span>
+                        <span><span className="status-dot"></span>Approval</span>
+                        <span className="closing-arrow">→</span>
+                        <span><span className="status-dot"></span>Trace</span>
                     </div>
                 </section>
 
