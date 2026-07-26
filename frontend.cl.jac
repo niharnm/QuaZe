@@ -22,7 +22,7 @@ def WorkflowPreview -> JsxElement {
                 </div>
                 <span>Workflow / QZ-01</span>
                 <span className="preview-state">
-                    <span className="preview-state__dot"></span> Validated
+                    <span className="preview-state__dot"></span> Plan preview
                 </span>
             </div>
 
@@ -37,10 +37,10 @@ def WorkflowPreview -> JsxElement {
 
             <div className="workflow-preview__summary">
                 <div>
-                    <p className="label label--lime">Editable Jac graph</p>
-                    <h2>Meeting-prep agent</h2>
+                    <p className="label label--lime">Golden workflow</p>
+                    <h2>Tomorrow Brief</h2>
                 </div>
-                <p><strong>7</strong> typed blocks</p>
+                <p><strong>7</strong> ordered blocks</p>
             </div>
 
             <div className="workflow-route" aria-label="Seven-step QuaZe workflow">
@@ -50,33 +50,33 @@ def WorkflowPreview -> JsxElement {
                     <span className="route-step__number">01</span>
                     <span>
                         <small>Trigger</small>
-                        <strong>Run now</strong>
+                        <strong>Run Now</strong>
                     </span>
-                    <em>run_request</em>
+                    <em>Ready</em>
                 </div>
                 <div className="route-step">
                     <span className="route-step__number">02</span>
                     <span>
-                        <small>Connector</small>
+                        <small>Calendar</small>
                         <strong>Read Calendar</strong>
                     </span>
-                    <em>calendar.read</em>
+                    <em>Read only</em>
                 </div>
                 <div className="route-step">
                     <span className="route-step__number">03</span>
                     <span>
-                        <small>MCP connector</small>
-                        <strong>Search Obsidian</strong>
+                        <small>Demo vault</small>
+                        <strong>Search Vault</strong>
                     </span>
-                    <em>vault.read</em>
+                    <em>Path scoped</em>
                 </div>
                 <div className="route-step">
                     <span className="route-step__number">04</span>
                     <span>
                         <small>Agent</small>
-                        <strong>Draft brief</strong>
+                        <strong>Draft Brief</strong>
                     </span>
-                    <em>brief_markdown</em>
+                    <em>Cited</em>
                 </div>
                 <div className="route-step route-step--approval">
                     <span className="route-step__number">05</span>
@@ -84,28 +84,28 @@ def WorkflowPreview -> JsxElement {
                         <small>Human gate</small>
                         <strong>Approval</strong>
                     </span>
-                    <em>required</em>
+                    <em>Required</em>
                 </div>
                 <div className="route-step">
                     <span className="route-step__number">06</span>
                     <span>
                         <small>Output</small>
-                        <strong>Save brief</strong>
+                        <strong>Save Brief</strong>
                     </span>
-                    <em>vault.write</em>
+                    <em>After approval</em>
                 </div>
                 <div className="route-step">
                     <span className="route-step__number">07</span>
                     <span>
-                        <small>Mac action</small>
-                        <strong>Open in Obsidian</strong>
+                        <small>Result</small>
+                        <strong>Open Result</strong>
                     </span>
-                    <em>artifact</em>
+                    <em>Final step</em>
                 </div>
             </div>
 
             <div className="workflow-preview__foot">
-                <span>Golden demo template · editable before run</span>
+                <span>Dedicated demo sources · nothing written yet</span>
                 <span>7 nodes · 6 edges</span>
             </div>
         </div>;
@@ -117,9 +117,9 @@ def:pub app -> JsxElement {
             <header className="site-header">
                 <BrandMark />
                 <nav aria-label="Primary navigation">
-                    <a href="#how">Product</a>
-                    <a href="#safety">Trust model</a>
-                    <a className="nav-cta" href="#workflow">See the graph</a>
+                    <a href="#how">How it works</a>
+                    <a href="#safety">Safety</a>
+                    <a className="nav-cta" href="#workflow">See seven steps</a>
                 </nav>
             </header>
 
@@ -128,37 +128,38 @@ def:pub app -> JsxElement {
                     <div className="hero__copy">
                         <p className="eyebrow">
                             <span></span>
-                            Scratch for personal AI agents
+                            Local-first meeting prep · Built in Jac
                         </p>
                         <h1>
-                            Turn intentions
-                            <span>into visible agents.</span>
+                            Start tomorrow
+                            <span>already briefed.</span>
                         </h1>
                         <p className="hero__lede">
-                            Describe a workflow in plain English. QuaZe turns it
-                            into typed blocks you can inspect, rearrange, and
-                            validate before bounded tools act on your Mac.
+                            QuaZe turns one prompt into an editable seven-block
+                            Jac workflow. It gathers tomorrow's meetings and
+                            matching notes, drafts a cited brief, and waits for
+                            your approval before saving anything.
                         </p>
                         <div className="hero__actions">
                             <a className="button button--primary" href="#workflow">
-                                See prompt become graph <span aria-hidden="true">↘</span>
+                                Inspect the seven steps <span aria-hidden="true">↘</span>
                             </a>
-                            <a className="button button--quiet" href="#how">
-                                Understand the product
+                            <a className="button button--quiet" href="#safety">
+                                See the safety boundary
                             </a>
                         </div>
                         <p className="hero__note">
-                            <span aria-hidden="true">◇</span>
-                            Current prototype: one controlled Calendar + Obsidian workflow
+                            <span aria-hidden="true">✓</span>
+                            Dedicated QuaZe Demo calendar and vault only
                         </p>
                     </div>
 
                     <div className="hero__visual">
                         <span className="orbit-tag orbit-tag--calendar">
-                            <span className="orbit-tag__icon">MCP</span> Bounded tools
+                            <span className="orbit-tag__icon">CAL</span> Read only
                         </span>
                         <span className="orbit-tag orbit-tag--vault">
-                            <span className="orbit-tag__icon">JAC</span> Graph state
+                            <span className="orbit-tag__icon">MD</span> Demo vault
                         </span>
                         <WorkflowPreview />
                     </div>
@@ -167,18 +168,18 @@ def:pub app -> JsxElement {
                 <section className="proof-strip" aria-label="QuaZe product facts">
                     <p>One prompt becomes</p>
                     <div><strong>01</strong><span>An editable Jac graph</span></div>
-                    <div><strong>02</strong><span>A human-approved action</span></div>
-                    <div><strong>03</strong><span>An auditable run trace</span></div>
+                    <div><strong>02</strong><span>A cited meeting brief</span></div>
+                    <div><strong>03</strong><span>A visible execution trace</span></div>
                 </section>
 
                 <section className="process-section" id="how">
                     <div className="section-intro">
-                        <p className="label">The product loop</p>
-                        <h2>Say it.<br />Shape it. Run it.</h2>
+                        <p className="label">How it works</p>
+                        <h2>Gather.<br />Draft. Approve.</h2>
                         <p>
-                            Prompting and editing are not separate modes. Both
-                            produce the same graph—the source of truth QuaZe
-                            validates, executes, pauses, and records.
+                            QuaZe does one complete job: prepare tomorrow's
+                            meeting brief from bounded sources, show every step,
+                            and stop before the only write.
                         </p>
                     </div>
 
@@ -186,24 +187,24 @@ def:pub app -> JsxElement {
                         <article className="process-row">
                             <span className="process-row__index">A</span>
                             <div className="process-row__copy">
-                                <p className="label">Describe</p>
-                                <h3>Start with the outcome, not a setup screen.</h3>
+                                <p className="label">Gather</p>
+                                <h3>Only tomorrow. Only the sources you set aside.</h3>
                                 <p>
-                                    Tell QuaZe what should happen in words you
-                                    already use. A typed compiler maps the goal
-                                    only to supported blocks and connectors.
+                                    QuaZe reads the dedicated QuaZe Demo calendar,
+                                    then searches only the path-contained demo
+                                    vault for notes matching those meetings.
                                 </p>
                             </div>
                             <div className="compile-graphic" aria-hidden="true">
                                 <div className="prompt-fragment">
-                                    <span>YOU</span>
-                                    <p>“Check tomorrow, find notes, ask before saving.”</p>
+                                    <span>TOMORROW</span>
+                                    <p>2 meetings in the QuaZe Demo calendar</p>
                                 </div>
                                 <strong>→</strong>
                                 <div className="mini-blocks">
-                                    <span>Calendar</span>
-                                    <span>Agent</span>
-                                    <span>Approval</span>
+                                    <span>Calendar read</span>
+                                    <span>Vault search</span>
+                                    <span>Matched context</span>
                                 </div>
                             </div>
                         </article>
@@ -211,32 +212,31 @@ def:pub app -> JsxElement {
                         <article className="process-row">
                             <span className="process-row__index">B</span>
                             <div className="process-row__copy">
-                                <p className="label">Inspect + edit</p>
-                                <h3>See the plan before the plan can act.</h3>
+                                <p className="label">Draft</p>
+                                <h3>A useful brief with receipts.</h3>
                                 <p>
-                                    Every block exposes its inputs, outputs,
-                                    permissions, and connector. Rearrange the
-                                    flow, then deterministic validation catches
-                                    unsafe cycles and missing approval gates.
+                                    The draft cites the meeting and note records
+                                    it used, excludes irrelevant notes, and marks
+                                    missing context instead of inventing it.
                                 </p>
                             </div>
                             <div className="citation-card" aria-hidden="true">
-                                <span>GRAPH VALIDATION</span>
-                                <strong>Safe to run</strong>
-                                <small>7 typed blocks · Approval before write</small>
+                                <span>SOURCE EVIDENCE</span>
+                                <strong>Apex design review</strong>
+                                <small>↳ Apex Project.md</small>
                             </div>
                         </article>
 
                         <article className="process-row">
                             <span className="process-row__index">C</span>
                             <div className="process-row__copy">
-                                <p className="label">Run + trace</p>
-                                <h3>Let the workflow move—not your trust boundary.</h3>
+                                <p className="label">Approve + save</p>
+                                <h3>The write waits for you.</h3>
                                 <p>
-                                    QuaZe calls bounded connectors, records each
-                                    step, and genuinely pauses at Approval. The
-                                    same persisted run resumes only after you
-                                    decide.
+                                    Approval pauses the persisted run immediately
+                                    before Save Brief. Approve once, then the
+                                    same run writes one idempotent file and opens
+                                    the result.
                                 </p>
                             </div>
                             <div className="approval-card" aria-hidden="true">
@@ -244,7 +244,7 @@ def:pub app -> JsxElement {
                                     <span>!</span>
                                     <p>
                                         <small>Approval required</small>
-                                        <strong>Allow vault.write?</strong>
+                                        <strong>Save Tomorrow Brief.md?</strong>
                                     </p>
                                 </div>
                                 <span className="approval-card__button">Approve</span>
@@ -257,57 +257,57 @@ def:pub app -> JsxElement {
                     <div className="safety-heading">
                         <p className="label label--lime">The boundary is the product</p>
                         <h2>
-                            Inspect before it acts.
-                            <span>Audit after it runs.</span>
+                            Useful enough to act.
+                            <span>Bounded enough to trust.</span>
                         </h2>
                     </div>
 
                     <div className="safety-grid">
                         <article>
                             <span aria-hidden="true">↘</span>
-                            <h3>Typed, allowlisted blocks</h3>
+                            <h3>Bounded retrieval</h3>
                             <p>
-                                The model can interpret intent. It cannot invent
-                                tools, grant permissions, or bypass validation.
+                                Calendar is read-only and limited to the demo
+                                calendar. Vault access stays inside the demo path.
                             </p>
                         </article>
                         <article>
                             <span aria-hidden="true">||</span>
-                            <h3>Approval is graph state</h3>
+                            <h3>Real approval pause</h3>
                             <p>
-                                Sensitive work pauses at a real Approval block
-                                and resumes the same persisted run.
+                                Approval sits immediately before Save Brief and
+                                resumes the same run without repeating work.
                             </p>
                         </article>
                         <article>
                             <span aria-hidden="true">↗</span>
-                            <h3>Evidence stays attached</h3>
+                            <h3>Traceable artifact</h3>
                             <p>
-                                Connector calls, step states, approval, and the
-                                created artifact remain linked in the Jac graph.
+                                Step status, source evidence, approval, and the
+                                final file remain linked in Jac graph state.
                             </p>
                         </article>
                     </div>
 
                     <div className="not-list">
-                        <span>The prototype does not</span>
+                        <span>This build does not</span>
                         <ul>
+                            <li>read personal calendars</li>
+                            <li>write to Calendar</li>
                             <li>run arbitrary commands</li>
-                            <li>control the whole computer</li>
-                            <li>modify Calendar</li>
-                            <li>present fixtures as live data</li>
+                            <li>label fixtures as live</li>
                         </ul>
                     </div>
                 </section>
 
                 <section className="closing-section">
-                    <p className="label">QuaZe · Agentic AI · JacHacks SF 2026</p>
+                    <p className="label">The complete golden workflow</p>
                     <h2>
-                        Make the plan visible.
-                        <span>Then let the agent move.</span>
+                        Two meetings. One cited brief.
+                        <span>You approve the save.</span>
                     </h2>
                     <a className="button button--primary" href="#workflow">
-                        Inspect the demo graph <span aria-hidden="true">↑</span>
+                        See the seven steps <span aria-hidden="true">↑</span>
                     </a>
                     <div className="closing-route" aria-hidden="true">
                         <span></span><span></span><span></span><span></span>
@@ -318,7 +318,7 @@ def:pub app -> JsxElement {
 
             <footer className="site-footer">
                 <BrandMark />
-                <p>Turn intentions into visible agents · Built with Jac + MCP</p>
+                <p>JacHacks SF 2026 · Local-first meeting preparation</p>
                 <a href="#top">Back to top ↑</a>
             </footer>
         </div>;
