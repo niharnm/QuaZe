@@ -242,6 +242,6 @@ Return to the integration lead:
 - Existing worktree at audit: clean
 - Canonical remote: `https://github.com/vachanbhogi/swirl.git`
 - Obsidian: not installed at audit time
-- Contract commit: pending
-- Runtime worktree: pending
-- UI worktree: pending
+- Contract commit: `b53333d` (`feat: establish QuaZe meeting prep contracts`)
+- Runtime worktree: assigned at `/Users/nihar/Desktop/QuaZe-runtime`
+- UI worktree: assigned at `/Users/nihar/Desktop/QuaZe-ui`
