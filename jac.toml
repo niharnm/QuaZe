@@ -29,3 +29,12 @@ watchdog = ">=3.0.0"
 base_route_app = "app"
 
 [client]
+
+[client.app_meta_data]
+title = "QuaZe — Prepare tomorrow before tomorrow starts"
+description = "A Jac-native meeting-prep agent that turns tomorrow's meetings and selected notes into one cited, human-approved brief."
+keywords = "QuaZe, Jac, Jaclang, meeting preparation, Obsidian, Calendar"
+author = "QuaZe"
+theme_color = "#0b1821"
+og_title = "QuaZe — Prepare tomorrow before tomorrow starts"
+og_description = "One inspectable workflow from tomorrow's meetings to a cited brief."
