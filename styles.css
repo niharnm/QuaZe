@@ -142,7 +142,7 @@ a:focus-visible {
 
 .hero {
     display: grid;
-    min-height: 760px;
+    min-height: 830px;
     align-items: center;
     gap: clamp(46px, 7vw, 100px);
     grid-template-columns: minmax(0, 0.88fr) minmax(480px, 1.12fr);
@@ -249,6 +249,7 @@ a:focus-visible {
     color: var(--muted);
     font-family: var(--mono);
     font-size: 11px;
+    line-height: 1.5;
 }
 
 .hero__note span {
@@ -257,7 +258,7 @@ a:focus-visible {
 
 .hero__visual {
     position: relative;
-    min-height: 650px;
+    min-height: 720px;
 }
 
 .hero__visual::before,
@@ -383,11 +384,44 @@ a:focus-visible {
     box-shadow: 0 0 0 4px rgba(221, 245, 108, 0.1);
 }
 
+.workflow-preview__prompt {
+    display: grid;
+    align-items: start;
+    gap: 8px 13px;
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background:
+        linear-gradient(90deg, rgba(35, 100, 170, 0.17), transparent 65%),
+        rgba(255, 255, 255, 0.02);
+    grid-template-columns: auto 1fr auto;
+}
+
+.workflow-preview__prompt > span,
+.workflow-preview__prompt > strong {
+    color: var(--lime);
+    font-family: var(--mono);
+    font-size: 7px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.workflow-preview__prompt p {
+    margin: -2px 0 0;
+    color: #c0ccd2;
+    font-size: 9px;
+    line-height: 1.45;
+}
+
+.workflow-preview__prompt > strong {
+    color: #7faed8;
+    white-space: nowrap;
+}
+
 .workflow-preview__summary {
     display: flex;
     align-items: end;
     justify-content: space-between;
-    padding: 23px 24px 18px;
+    padding: 18px 24px 14px;
 }
 
 .label {
@@ -454,7 +488,7 @@ a:focus-visible {
     position: relative;
     z-index: 1;
     display: grid;
-    min-height: 53px;
+    min-height: 48px;
     align-items: center;
     padding: 8px 11px 8px 8px;
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -654,79 +688,72 @@ a:focus-visible {
     line-height: 1.65;
 }
 
-.gather-graphic {
-    position: relative;
+.compile-graphic {
     display: flex;
     min-height: 180px;
     align-items: center;
     justify-content: center;
+    gap: 22px;
 }
 
-.gather-graphic::before {
-    position: absolute;
-    right: 10%;
-    left: 10%;
-    height: 1px;
-    background: var(--line);
-    content: "";
-}
-
-.calendar-sheet {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    width: 105px;
-    height: 122px;
-    padding: 14px;
-    border: 1px solid var(--ink);
-    border-radius: 7px;
-    background: var(--white);
-    box-shadow: 8px 8px 0 var(--blue);
-    place-items: center;
-}
-
-.calendar-sheet span {
-    align-self: start;
+.compile-graphic > strong {
     color: var(--blue);
     font-family: var(--mono);
-    font-size: 9px;
-    letter-spacing: 0.18em;
+    font-size: 28px;
+    font-weight: 500;
 }
 
-.calendar-sheet strong {
-    font-size: 54px;
-    font-weight: 550;
-    letter-spacing: -0.08em;
+.prompt-fragment {
+    width: min(100%, 190px);
+    padding: 18px;
+    border: 1px solid rgba(23, 32, 42, 0.28);
+    border-radius: 8px;
+    background: var(--white);
+    box-shadow: 8px 8px 0 rgba(35, 100, 170, 0.12);
 }
 
-.note-stack {
-    position: relative;
-    width: 110px;
-    height: 120px;
-    margin-left: 65px;
-}
-
-.note-stack span {
-    position: absolute;
+.prompt-fragment span {
     display: block;
-    width: 88px;
-    height: 112px;
-    border: 1px solid rgba(23, 32, 42, 0.6);
-    border-radius: 5px;
-    background:
-        repeating-linear-gradient(
-            to bottom,
-            transparent 0,
-            transparent 18px,
-            rgba(23, 32, 42, 0.14) 18px,
-            rgba(23, 32, 42, 0.14) 19px
-        ),
-        var(--white);
+    margin-bottom: 12px;
+    color: var(--blue);
+    font-family: var(--mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
 }
 
-.note-stack span:first-child { transform: rotate(-9deg); }
-.note-stack span:nth-child(2) { top: 4px; left: 12px; transform: rotate(2deg); }
-.note-stack span:last-child { top: 8px; left: 25px; border-color: var(--blue); transform: rotate(9deg); }
+.prompt-fragment p {
+    margin: 0;
+    color: #465761;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.mini-blocks {
+    display: grid;
+    width: 122px;
+    gap: 7px;
+}
+
+.mini-blocks span {
+    padding: 10px 12px;
+    border: 1px solid rgba(23, 32, 42, 0.24);
+    border-left: 4px solid var(--blue);
+    border-radius: 5px;
+    background: var(--white);
+    color: #4d5e68;
+    font-family: var(--mono);
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.mini-blocks span:nth-child(2) {
+    border-left-color: var(--green);
+}
+
+.mini-blocks span:last-child {
+    border-left-color: var(--amber);
+}
 
 .citation-card {
     position: relative;
@@ -1092,7 +1119,7 @@ a:focus-visible {
     }
 
     .hero__visual {
-        min-height: 650px;
+        min-height: 720px;
     }
 
     .workflow-preview {
@@ -1140,13 +1167,13 @@ a:focus-visible {
     }
 
     .process-row__copy,
-    .gather-graphic,
+    .compile-graphic,
     .citation-card,
     .approval-card {
         grid-column: 2;
     }
 
-    .gather-graphic,
+    .compile-graphic,
     .citation-card,
     .approval-card {
         width: min(100%, 430px);
@@ -1238,7 +1265,7 @@ a:focus-visible {
     }
 
     .hero__visual {
-        min-height: 610px;
+        min-height: 700px;
         margin-inline: -15px;
     }
 
@@ -1261,9 +1288,18 @@ a:focus-visible {
     }
 
     .workflow-preview__summary,
+    .workflow-preview__prompt,
     .workflow-route,
     .workflow-preview__foot {
         padding-inline: 16px;
+    }
+
+    .workflow-preview__prompt {
+        grid-template-columns: auto 1fr;
+    }
+
+    .workflow-preview__prompt > strong {
+        display: none;
     }
 
     .workflow-route__line {
@@ -1291,9 +1327,20 @@ a:focus-visible {
         font-size: 31px;
     }
 
-    .gather-graphic {
-        transform: scale(0.84);
-        transform-origin: left center;
+    .compile-graphic {
+        align-items: stretch;
+        gap: 12px;
+        flex-direction: column;
+    }
+
+    .compile-graphic > strong {
+        align-self: center;
+        transform: rotate(90deg);
+    }
+
+    .prompt-fragment,
+    .mini-blocks {
+        width: min(100%, 300px);
     }
 
     .safety-heading h2 {

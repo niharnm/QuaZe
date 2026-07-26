@@ -1,7 +1,7 @@
 [project]
 name = "quaze"
 version = "0.1.0"
-description = "A Jac-native macOS meeting-prep agent"
+description = "A Jac-native visual agent builder for macOS"
 entry-point = "main.jac"
 kind = "web-app"
 jac-version = "==0.34.7"
@@ -31,10 +31,10 @@ base_route_app = "app"
 [client]
 
 [client.app_meta_data]
-title = "QuaZe — Prepare tomorrow before tomorrow starts"
-description = "A Jac-native meeting-prep agent that turns tomorrow's meetings and selected notes into one cited, human-approved brief."
-keywords = "QuaZe, Jac, Jaclang, meeting preparation, Obsidian, Calendar"
+title = "QuaZe — Turn intentions into visible agents"
+description = "QuaZe turns plain-English instructions into editable Jac workflow graphs that execute bounded actions through connectors with human approval."
+keywords = "QuaZe, Jac, Jaclang, visual agent builder, agentic workflows, MCP, macOS"
 author = "QuaZe"
 theme_color = "#0b1821"
-og_title = "QuaZe — Prepare tomorrow before tomorrow starts"
-og_description = "One inspectable workflow from tomorrow's meetings to a cited brief."
+og_title = "QuaZe — Turn intentions into visible agents"
+og_description = "Scratch for personal AI agents: prompt, inspect, edit, approve, run, and trace."
