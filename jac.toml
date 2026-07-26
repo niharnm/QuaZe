@@ -31,10 +31,10 @@ base_route_app = "app"
 [client]
 
 [client.app_meta_data]
-title = "QuaZe — Turn intentions into visible agents"
-description = "QuaZe turns plain-English instructions into editable Jac workflow graphs that execute bounded actions through connectors with human approval."
-keywords = "QuaZe, Jac, Jaclang, visual agent builder, agentic workflows, MCP, macOS"
+title = "QuaZe — Say what should happen. See what will happen."
+description = "QuaZe turns a plain-language outcome into an editable agentic workflow you can inspect, validate, approve, run, and audit without writing code."
+keywords = "QuaZe, agentic workflow builder, visual agents, human approval, workflow trace, Jac"
 author = "QuaZe"
 theme_color = "#0b1821"
-og_title = "QuaZe — Turn intentions into visible agents"
-og_description = "Scratch for personal AI agents: prompt, inspect, edit, approve, run, and trace."
+og_title = "QuaZe — Prompt-first agentic workflows with visible control"
+og_description = "Describe the outcome, inspect the workflow, approve sensitive actions, and audit the run."
