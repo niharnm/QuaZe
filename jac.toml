@@ -31,10 +31,10 @@ base_route_app = "app"
 [client]
 
 [client.app_meta_data]
-title = "Swirl — Turn intentions into visible agents"
-description = "Swirl turns plain-English instructions into editable Jac workflow graphs that execute bounded actions through connectors with human approval."
-keywords = "Swirl, Jac, Jaclang, visual agent builder, agentic workflows, MCP, macOS"
-author = "Swirl"
-theme_color = "#0b1821"
-og_title = "Swirl — Turn intentions into visible agents"
-og_description = "Scratch for personal AI agents: prompt, inspect, edit, approve, run, and trace."
+title = "Sqiwrl — Visual automation for your Mac"
+description = "Sqiwrl turns plain-English routines into visual workflow graphs and inspectable Jac code for macOS automation."
+keywords = "Sqiwrl, Jac, Jaclang, visual workflow builder, macOS automation, MCP"
+author = "Sqiwrl"
+theme_color = "#08080b"
+og_title = "Sqiwrl — Tell your Mac what happens next"
+og_description = "Prompt a routine, inspect the visual graph and Jac code, then cross the desktop boundary with permission."
