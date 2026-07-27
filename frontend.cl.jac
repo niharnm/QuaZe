@@ -38,7 +38,7 @@ cl def:pub app -> JsxElement {
         is_paused: bool = False,
         is_approved: bool = False;
 
-    async def compile_prompt -> None {
+    async def compile_prompt {
         is_compiling = True;
         is_paused = False;
         is_approved = False;
@@ -48,12 +48,12 @@ cl def:pub app -> JsxElement {
         }, 1250);
     }
 
-    def choose_prompt(value: str) -> None {
+    def choose_prompt(value: str) {
         prompt = value;
         compile_prompt();
     }
 
-    def approve -> None {
+    def approve {
         is_paused = False;
         is_approved = True;
         window.setTimeout(lambda { is_approved = False; }, 1800);
@@ -112,8 +112,8 @@ cl def:pub app -> JsxElement {
                             <input
                                 aria-label="Workflow intention"
                                 value={prompt}
-                                onChange={lambda (e: any) { prompt = e.target.value; }}
-                                onKeyDown={lambda (e: any) { if e.key == "Enter" { compile_prompt(); } }}
+                                onChange={lambda (e: ChangeEvent) { prompt = e.target.value; }}
+                                onKeyDown={lambda (e: KeyboardEvent) { if e.key == "Enter" { compile_prompt(); } }}
                             />
                             <button className="compile-button" onClick={compile_prompt} disabled={is_compiling}>
                                 {"Compiling" if is_compiling else "Compile"}<span aria-hidden="true">↗</span>
