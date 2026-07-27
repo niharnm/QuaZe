@@ -1,4 +1,4 @@
-# QuaZe Build and Demo Guide
+# Swirl Build and Demo Guide
 
 ## 1. Install and Verify
 
@@ -40,12 +40,12 @@ Use only dedicated demo data.
 
 ### Calendar
 
-Create a macOS Calendar named `QuaZe Demo` with:
+Create a macOS Calendar named `Swirl Demo` with:
 
 - `Apex design review`
 - `Maya onboarding`
 
-Do not point QuaZe at a personal calendar. Calendar access is read-only.
+Do not point Swirl at a personal calendar. Calendar access is read-only.
 
 ### Obsidian
 

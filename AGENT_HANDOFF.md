@@ -1,13 +1,13 @@
-# QuaZe Parallel Agent Handoff
+# Swirl Parallel Agent Handoff
 
 This file is the coordination contract for parallel implementation. The main
-agent working in `/Users/nihar/Desktop/QuaZe` is the integration lead and owns
+agent working in `/Users/nihar/Desktop/Swirl` is the integration lead and owns
 architecture, shared contracts, merges, dependency decisions, and final
 verification.
 
 ## Product Goal
 
-Build QuaZe as one narrow macOS meeting-prep workflow:
+Build Swirl as one narrow macOS meeting-prep workflow:
 
 > prompt -> editable Jac graph -> validation -> Calendar + Obsidian retrieval
 > -> draft -> approval pause -> saved brief -> visible trace
@@ -28,7 +28,7 @@ JavaScript application.
 
 ## Main Integration Lead
 
-Working directory: `/Users/nihar/Desktop/QuaZe`
+Working directory: `/Users/nihar/Desktop/Swirl`
 
 Owns:
 
@@ -93,7 +93,7 @@ Frozen execution states:
 ## Runtime and Tests Agent
 
 Branch: `agent/runtime-tests`
-Worktree: `/Users/nihar/Desktop/QuaZe-runtime`
+Worktree: `/Users/nihar/Desktop/Swirl-runtime`
 
 Owns only:
 
@@ -142,7 +142,7 @@ Return to the integration lead:
 ## UI and Demo Agent
 
 Branch: `agent/ui-demo`
-Worktree: `/Users/nihar/Desktop/QuaZe-ui`
+Worktree: `/Users/nihar/Desktop/Swirl-ui`
 
 Owns only:
 
@@ -242,6 +242,6 @@ Return to the integration lead:
 - Existing worktree at audit: clean
 - Canonical remote: `https://github.com/vachanbhogi/swirl.git`
 - Obsidian: not installed at audit time
-- Contract commit: `b53333d` (`feat: establish QuaZe meeting prep contracts`)
-- Runtime worktree: assigned at `/Users/nihar/Desktop/QuaZe-runtime`
-- UI worktree: assigned at `/Users/nihar/Desktop/QuaZe-ui`
+- Contract commit: `b53333d` (`feat: establish Swirl meeting prep contracts`)
+- Runtime worktree: assigned at `/Users/nihar/Desktop/Swirl-runtime`
+- UI worktree: assigned at `/Users/nihar/Desktop/Swirl-ui`

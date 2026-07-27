@@ -1,4 +1,4 @@
-"""QuaZe full-stack entry point."""
+"""Swirl full-stack entry point."""
 
 import from endpoints {
     compile_prompt,

@@ -1,4 +1,4 @@
-"""QuaZe shared server/client contracts and persistent graph schema.
+"""Swirl shared server/client contracts and persistent graph schema.
 
 This module is owned by the integration lead. Parallel agents consume these
 types but must not change them without an explicit contract revision.

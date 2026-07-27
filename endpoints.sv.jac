@@ -1,4 +1,4 @@
-"""QuaZe public walker boundary.
+"""Swirl public walker boundary.
 
 The signatures in this module are frozen for parallel client and runtime work.
 The integration lead will replace the baseline bodies as runtime services land.

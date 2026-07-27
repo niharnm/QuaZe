@@ -1,23 +1,23 @@
-# QuaZe Product Requirements
+# Swirl Product Requirements
 
 ## Product Thesis
 
 Preparing for tomorrow's meetings means jumping between Calendar, scattered
-notes, and a blank document. QuaZe turns one prompt into an inspectable Jac
+notes, and a blank document. Swirl turns one prompt into an inspectable Jac
 workflow that gathers only the needed context, drafts a cited brief, waits for
 human approval, and saves the approved result to a dedicated Obsidian vault.
 
-QuaZe is not a general desktop automation platform. It does not send email,
+Swirl is not a general desktop automation platform. It does not send email,
 modify calendars, browse arbitrary files, or execute arbitrary commands.
 
 ## Golden Demo
 
 The user enters:
 
-> Prepare me for tomorrow's meetings using my QuaZe Demo calendar and demo
+> Prepare me for tomorrow's meetings using my Swirl Demo calendar and demo
 > Obsidian vault. Draft a cited brief, ask before saving it, then open it.
 
-QuaZe compiles or deterministically falls back to this editable seven-block
+Swirl compiles or deterministically falls back to this editable seven-block
 graph:
 
 1. Run Now
@@ -66,7 +66,7 @@ Validation is deterministic and rejects:
 
 ### Retrieve
 
-- Calendar reads a bounded tomorrow window from a dedicated `QuaZe Demo`
+- Calendar reads a bounded tomorrow window from a dedicated `Swirl Demo`
   calendar and never modifies Calendar.
 - Vault search is limited to a dedicated Markdown demo vault.
 - The filesystem MCP server is restricted to that vault.

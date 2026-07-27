@@ -20,7 +20,7 @@ def golden_workflow_spec -> WorkflowSpec {
             id="read-calendar",
             block_type="read_calendar",
             title="Read Calendar",
-            config={"calendar": "QuaZe Demo", "range": "tomorrow"},
+            config={"calendar": "Swirl Demo", "range": "tomorrow"},
             inputs=["run_request"],
             outputs=["meetings"],
             permissions=["calendar.read"]

@@ -1,8 +1,8 @@
-# AGENTS.md — QuaZe Engineering Contract
+# AGENTS.md — Swirl Engineering Contract
 
 ## Product
 
-QuaZe is a narrow, local-first macOS meeting-prep agent built in Jac:
+Swirl is a narrow, local-first macOS meeting-prep agent built in Jac:
 
 > prompt -> editable Jac graph -> validation -> Calendar + Obsidian retrieval
 > -> draft -> approval pause -> saved brief -> visible trace

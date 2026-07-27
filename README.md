@@ -1,6 +1,6 @@
-# QuaZe
+# Swirl
 
-QuaZe is a Jac-native macOS meeting-prep agent. It turns a prompt into an
+Swirl is a Jac-native macOS meeting-prep agent. It turns a prompt into an
 editable seven-block graph, validates the plan, retrieves tomorrow's meeting
 context from a dedicated Calendar and Obsidian demo vault, pauses for approval,
 and saves one cited `Tomorrow Brief.md` with a visible execution trace.
@@ -41,7 +41,7 @@ jac build --client web
 
 ## Safe Demo Data
 
-QuaZe uses only a dedicated demo calendar named `QuaZe Demo` and a dedicated
+Swirl uses only a dedicated demo calendar named `Swirl Demo` and a dedicated
 Markdown vault under `fixtures/demo-vault`.
 
 The synthetic fixture contains:
